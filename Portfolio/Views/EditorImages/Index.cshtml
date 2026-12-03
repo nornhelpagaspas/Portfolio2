@@ -1,0 +1,21 @@
+@model List<ProjectImage>
+@{ ViewData["Title"] = "Editor · Images"; var project = (Project)ViewBag.Project; }
+<a class="back" asp-controller="EditorProjects" asp-action="Index">← Projects</a>
+<div class="titlebar"><h2 class="section-title">IMAGES · @project.Title</h2><a class="btn" asp-action="Create" asp-route-projectId="@project.Id">+ ADD IMAGE</a></div>
+<table class="table">
+    <thead><tr><th>Preview</th><th>URL</th><th>Order</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var i in Model)
+    {
+        <tr>
+            <td><img class="thumb" src="@i.ImageUrl" alt="" onerror="this.onerror=null;this.src='/img/placeholder.svg'"></td>
+            <td class="url">@i.ImageUrl</td><td>@i.SortOrder</td>
+            <td class="actions-cell">
+                <a asp-action="Edit" asp-route-id="@i.Id">Edit</a>
+                <a class="danger" asp-action="Delete" asp-route-id="@i.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="muted">No images yet.</p> }

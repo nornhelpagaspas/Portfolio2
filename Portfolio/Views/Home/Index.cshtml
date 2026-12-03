@@ -1,0 +1,23 @@
+@model List<Project>
+@{ ViewData["Title"] = "Home"; }
+
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">// STUDENT PORTFOLIO</p>
+        <h1>GHOST<span>ACE</span></h1>
+        <p class="lead">Every course I took. Every project I shipped. Locked in.</p>
+        <div class="stats">
+            <div><strong>@ViewBag.CourseCount</strong><small>COURSES</small></div>
+            <div><strong>@ViewBag.ProjectCount</strong><small>PROJECTS</small></div>
+        </div>
+        <a class="btn" asp-controller="Projects" asp-action="Index">VIEW PROJECTS</a>
+        <a class="btn btn-ghost" asp-controller="Courses" asp-action="Index">BROWSE COURSES</a>
+    </div>
+    <div class="hero-art"></div>
+</section>
+
+<h2 class="section-title">LATEST DROPS</h2>
+@if (!Model.Any()) { <p class="muted">No projects yet. Switch to the editor to add one.</p> }
+<div class="grid">
+    @foreach (var p in Model) { <partial name="_ProjectCard" model="p" /> }
+</div>

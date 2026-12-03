@@ -1,0 +1,11 @@
+@model List<Project>
+@{ ViewData["Title"] = "Projects"; }
+<h2 class="section-title">PROJECTS</h2>
+<form method="get" class="searchbar">
+    <input type="search" name="q" value="@ViewBag.Query" placeholder="Search title, tech stack or course…" maxlength="60" />
+    <button class="btn">SEARCH</button>
+</form>
+@if (!Model.Any()) { <p class="muted">Nothing matched.</p> }
+<div class="grid">
+    @foreach (var p in Model) { <partial name="_ProjectCard" model="p" /> }
+</div>

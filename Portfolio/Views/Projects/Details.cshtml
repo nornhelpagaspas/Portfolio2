@@ -1,0 +1,28 @@
+@model ProjectDetailsViewModel
+@{
+    ViewData["Title"] = Model.Project.Title;
+    var p = Model.Project;
+    // Turn a YouTube link into the address of an embeddable player.
+    var videoId = System.Text.RegularExpressions.Regex.Match(p.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
+}
+<a class="back" asp-controller="Courses" asp-action="Details" asp-route-id="@p.CourseId">← @p.CourseCode</a>
+<span class="tag tag-solid">@p.CourseCode</span>
+<h1 class="page-title">@p.Title</h1>
+<p class="muted">@(p.CourseTitle + (p.CompletedOn != null ? " · Completed " + p.CompletedOn.Value.ToString("MMM yyyy") : ""))</p>
+@if (!string.IsNullOrWhiteSpace(p.TechStack)) { <p><span class="chip">@p.TechStack</span></p> }
+@if (!string.IsNullOrWhiteSpace(p.Description)) { <p class="prose">@p.Description</p> }
+
+<h2 class="section-title">GALLERY</h2>
+@if (!Model.Images.Any()) { <p class="muted">No images for this project.</p> }
+<div class="gallery">
+    @foreach (var img in Model.Images)
+    {
+        <a href="@img.ImageUrl" target="_blank" rel="noopener"><img src="@img.ImageUrl" alt="@p.Title image" loading="lazy" onerror="this.onerror=null;this.src='/img/placeholder.svg'"></a>
+    }
+</div>
+
+@if (videoId != "")
+{
+    <h2 class="section-title">DEMO VIDEO</h2>
+    <div class="video"><iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe></div>
+}

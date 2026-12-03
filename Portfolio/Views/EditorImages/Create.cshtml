@@ -1,0 +1,5 @@
+@model ProjectImage
+@{ ViewData["Title"] = "Add image"; }
+<h2 class="section-title">ADD IMAGE · @Model.ProjectTitle</h2>
+<form asp-action="Create" method="post" class="form"><partial name="_Form" model="Model" /></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

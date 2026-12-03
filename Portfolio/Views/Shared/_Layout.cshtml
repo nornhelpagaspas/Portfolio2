@@ -1,0 +1,57 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    bool editorMode = controller.StartsWith("Editor") || controller == "Account";
+    bool signedIn = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — GhostAce</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(editorMode ? "mode-editor" : "mode-viewer")">
+<header class="topbar">
+    <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark"></span>GHOST<b>ACE</b></a>
+    <nav class="nav">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <a asp-controller="Courses" asp-action="Index">Courses</a>
+        <a asp-controller="Projects" asp-action="Index">Projects</a>
+        @if (signedIn)
+        {
+            <form asp-controller="Account" asp-action="Logout" method="post" class="inline"><button class="linkbtn">Sign out</button></form>
+        }
+    </nav>
+    @if (editorMode)
+    {
+        <a class="switch" asp-controller="Home" asp-action="Index">▶ Switch to VIEWER</a>
+    }
+    else
+    {
+        <a class="switch" asp-controller="EditorCourses" asp-action="Index">▶ Switch to EDITOR</a>
+    }
+</header>
+
+@if (editorMode && signedIn)
+{
+    <div class="editorbar">
+        <span>EDITOR MODE</span>
+        <a asp-controller="EditorCourses" asp-action="Index">Courses</a>
+        <a asp-controller="EditorProjects" asp-action="Index">Projects</a>
+    </div>
+}
+
+<main class="container">
+    @if (TempData["Success"] is string ok) { <div class="alert alert-ok">@ok</div> }
+    @RenderBody()
+</main>
+
+<footer class="footer">GHOSTACE · BSIT Portfolio · Database Management and Web Systems</footer>
+@await RenderSectionAsync("Scripts", required: false)
+<script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

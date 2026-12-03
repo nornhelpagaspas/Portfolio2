@@ -1,0 +1,16 @@
+@model List<Course>
+@{ ViewData["Title"] = "Courses"; }
+<h2 class="section-title">COURSES</h2>
+@if (!Model.Any()) { <p class="muted">No courses yet.</p> }
+<div class="grid">
+@foreach (var c in Model)
+{
+    <a class="card card-course" asp-action="Details" asp-route-id="@c.Id">
+        <div class="card-body">
+            <span class="tag tag-solid">@c.Code</span>
+            <h3>@c.Title</h3>
+            <p>@c.Units units · Year @c.YearLevel · @c.ProjectCount project(s)</p>
+        </div>
+    </a>
+}
+</div>

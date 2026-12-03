@@ -1,0 +1,18 @@
+@model ProjectImage
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="ProjectId" />
+<input type="hidden" asp-for="ProjectTitle" />
+
+<label asp-for="ImageUrl"></label>
+<input asp-for="ImageUrl" maxlength="500" placeholder="https://xxxx.supabase.co/storage/v1/object/public/ghostace/rover.png" />
+<span asp-validation-for="ImageUrl" class="field-error"></span>
+
+<label asp-for="SortOrder"></label>
+<input asp-for="SortOrder" type="number" min="0" max="999" />
+<span asp-validation-for="SortOrder" class="field-error"></span>
+
+<div class="actions">
+    <button class="btn">SAVE</button>
+    <a class="btn btn-ghost" asp-action="Index" asp-route-projectId="@Model.ProjectId">CANCEL</a>
+</div>

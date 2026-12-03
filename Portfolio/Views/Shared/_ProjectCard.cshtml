@@ -1,0 +1,11 @@
+@model Project
+<a class="card" asp-controller="Projects" asp-action="Details" asp-route-id="@Model.Id">
+    <div class="card-img">
+        <img src="@(Model.CoverUrl ?? "/img/placeholder.svg")" alt="@Model.Title" loading="lazy" onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+        <span class="tag">@Model.CourseCode</span>
+    </div>
+    <div class="card-body">
+        <h3>@Model.Title</h3>
+        <p>@(Model.TechStack ?? Model.CourseTitle)</p>
+    </div>
+</a>

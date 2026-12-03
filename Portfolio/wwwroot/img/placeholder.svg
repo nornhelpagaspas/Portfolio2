@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="400" fill="#1a2531"/>
+  <path d="M0 400L260 0h120L120 400z" fill="#ff4655" opacity=".15"/>
+  <path d="M320 120l60 80-60 80-60-80z" fill="none" stroke="#ff4655" stroke-width="6"/>
+  <text x="320" y="340" text-anchor="middle" font-family="Impact,Arial,sans-serif" font-size="26" letter-spacing="6" fill="#8b98a6">GHOSTACE · NO IMAGE</text>
+</svg>

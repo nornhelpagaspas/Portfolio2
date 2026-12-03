@@ -1,0 +1,43 @@
+@model ProjectFormViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<input type="hidden" asp-for="Id" />
+
+<label asp-for="CourseId"></label>
+<select asp-for="CourseId" asp-items="Model.Courses"><option value="0">— choose a course —</option></select>
+<span asp-validation-for="CourseId" class="field-error"></span>
+
+<label asp-for="Title"></label>
+<input asp-for="Title" maxlength="100" />
+<span asp-validation-for="Title" class="field-error"></span>
+
+<div class="row">
+    <div>
+        <label asp-for="TechStack"></label>
+        <input asp-for="TechStack" maxlength="200" placeholder="ASP.NET Core MVC, PostgreSQL" />
+        <span asp-validation-for="TechStack" class="field-error"></span>
+    </div>
+    <div>
+        <label asp-for="CompletedOn"></label>
+        <input asp-for="CompletedOn" type="date" asp-format="{0:yyyy-MM-dd}" />
+        <span asp-validation-for="CompletedOn" class="field-error"></span>
+    </div>
+</div>
+
+<label asp-for="Description"></label>
+<textarea asp-for="Description" rows="4" maxlength="3000"></textarea>
+<span asp-validation-for="Description" class="field-error"></span>
+
+<label asp-for="VideoUrl"></label>
+<input asp-for="VideoUrl" maxlength="300" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX" />
+<span asp-validation-for="VideoUrl" class="field-error"></span>
+
+<label asp-for="ImageUrls"></label>
+<textarea asp-for="ImageUrls" rows="6" data-image-lines data-pattern="@Patterns.ImageUrl"
+          placeholder="https://xxxx.supabase.co/storage/v1/object/public/ghostace/rover.png&#10;https://xxxx.supabase.co/storage/v1/object/public/ghostace/shorekeeper.png"></textarea>
+<span asp-validation-for="ImageUrls" class="field-error" data-image-lines-error></span>
+<small class="muted">One public image URL per line. If any line fails, nothing is saved.</small>
+
+<div class="actions">
+    <button class="btn">SAVE</button>
+    <a class="btn btn-ghost" asp-action="Index">CANCEL</a>
+</div>

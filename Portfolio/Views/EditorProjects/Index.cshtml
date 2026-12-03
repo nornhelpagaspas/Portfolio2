@@ -1,0 +1,20 @@
+@model List<Project>
+@{ ViewData["Title"] = "Editor · Projects"; }
+<div class="titlebar"><h2 class="section-title">PROJECTS</h2><a class="btn" asp-action="Create">+ ADD PROJECT</a></div>
+<table class="table">
+    <thead><tr><th>Course</th><th>Title</th><th>Tech stack</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td><span class="tag tag-solid">@p.CourseCode</span></td><td>@p.Title</td><td>@p.TechStack</td>
+            <td class="actions-cell">
+                <a asp-controller="EditorImages" asp-action="Index" asp-route-projectId="@p.Id">Images</a>
+                <a asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                <a class="danger" asp-action="Delete" asp-route-id="@p.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="muted">No projects yet.</p> }

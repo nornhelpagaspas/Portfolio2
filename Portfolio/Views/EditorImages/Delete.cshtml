@@ -1,0 +1,10 @@
+@model ProjectImage
+@{ ViewData["Title"] = "Delete image"; }
+<h2 class="section-title">DELETE IMAGE</h2>
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<p>Delete this image from <strong>@Model.ProjectTitle</strong>?</p>
+<img class="thumb big" src="@Model.ImageUrl" alt="" onerror="this.onerror=null;this.src='/img/placeholder.svg'">
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+    <button class="btn btn-danger">DELETE</button>
+    <a class="btn btn-ghost" asp-action="Index" asp-route-projectId="@Model.ProjectId">CANCEL</a>
+</form>

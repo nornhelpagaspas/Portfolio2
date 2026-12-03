@@ -1,0 +1,15 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Editor sign-in"; }
+<div class="center-box">
+    <h1>EDITOR<span>.</span></h1>
+    <p>Only the owner can add, edit or delete. Enter the editor password.</p>
+    <form asp-action="Login" method="post" class="form narrow">
+        <div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <label asp-for="Password"></label>
+        <input asp-for="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field-error"></span>
+        <button class="btn">SIGN IN</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

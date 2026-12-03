@@ -1,0 +1,13 @@
+@model Course
+@{ ViewData["Title"] = Model.Code; var projects = (List<Project>)ViewBag.Projects; }
+<a class="back" asp-action="Index">← All courses</a>
+<span class="tag tag-solid">@Model.Code</span>
+<h1 class="page-title">@Model.Title</h1>
+<p class="muted">@Model.Units units · Year @Model.YearLevel</p>
+@if (!string.IsNullOrWhiteSpace(Model.Description)) { <p class="prose">@Model.Description</p> }
+
+<h2 class="section-title">PROJECTS IN THIS COURSE</h2>
+@if (!projects.Any()) { <p class="muted">No projects for this course yet.</p> }
+<div class="grid">
+    @foreach (var p in projects) { <partial name="_ProjectCard" model="p" /> }
+</div>

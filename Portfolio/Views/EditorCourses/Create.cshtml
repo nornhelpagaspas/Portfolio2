@@ -1,0 +1,5 @@
+@model Course
+@{ ViewData["Title"] = "Add course"; }
+<h2 class="section-title">ADD COURSE</h2>
+<form asp-action="Create" method="post" class="form"><partial name="_Form" model="Model" /></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

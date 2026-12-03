@@ -1,0 +1,10 @@
+@model Course
+@{ ViewData["Title"] = "Delete course"; }
+<h2 class="section-title">DELETE COURSE</h2>
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<p>Delete <span class="tag tag-solid">@Model.Code</span> <strong>@Model.Title</strong>? This cannot be undone.</p>
+<p class="muted">A course that still has projects cannot be deleted.</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+    <button class="btn btn-danger">DELETE</button>
+    <a class="btn btn-ghost" asp-action="Index">CANCEL</a>
+</form>

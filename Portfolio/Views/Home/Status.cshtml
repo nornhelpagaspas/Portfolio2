@@ -1,0 +1,10 @@
+@{
+    int code = ViewBag.Code ?? 500;
+    ViewData["Title"] = code == 404 ? "Not found" : "Error";
+}
+<div class="center-box">
+    <h1>@code<span>.</span></h1>
+    @if (code == 404) { <p>We couldn’t find what you were looking for. It may have been deleted or never existed.</p> }
+    else { <p>Something went wrong (code @code). Please try again.</p> }
+    <a class="btn" asp-controller="Home" asp-action="Index">BACK TO HOME</a>
+</div>
